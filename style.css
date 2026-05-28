@@ -1,0 +1,311 @@
+/* =========================================================
+   Taylor Family Camping (TFC) — Christina Lake
+   "Campfire at Dusk" theme · shared styles
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bitter:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+
+:root {
+  --night-top:   #16302b;
+  --night-mid:   #1b3a45;
+  --night-bot:   #2a2540;
+  --ember:       #ee7b3c;
+  --ember-soft:  #f4a259;
+  --glow:        #ffc56e;
+  --cream:       #f4ecd8;
+  --cream-dim:   #c7c0ac;
+  --moss:        #8ca878;
+  --bark:        #3b2f23;
+  --parchment:   #efe3c8;
+  --parchment-2: #e3d4b2;
+  --shadow:      rgba(0,0,0,0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+
+body {
+  font-family: 'Bitter', Georgia, serif;
+  color: var(--cream);
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(238,123,60,0.28), transparent 55%),
+    linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 45%, var(--night-bot) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* soft vignette for coziness */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  box-shadow: inset 0 0 220px 40px rgba(0,0,0,0.45);
+}
+
+/* ---- Starfield ---- */
+.stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 28%, #fff, transparent),
+    radial-gradient(1px 1px at 62% 22%, #fdf6e3, transparent),
+    radial-gradient(1.5px 1.5px at 88% 32%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 15%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 8% 40%, #fdf6e3, transparent),
+    radial-gradient(1px 1px at 70% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 95% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 41% 7%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 57% 33%, #fff, transparent);
+  background-repeat: no-repeat;
+  opacity: 0.85;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.55; } to { opacity: 0.9; } }
+
+/* ---- Moon ---- */
+.moon {
+  position: fixed; top: 7vh; right: 9vw;
+  width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fffdf5, #f3e9c9 60%, #d9cda3);
+  box-shadow: 0 0 40px 8px rgba(255,240,200,0.35);
+  z-index: 0;
+}
+
+/* ---- Treeline ---- */
+.treeline {
+  position: fixed; bottom: 0; left: 0; width: 100%; height: 160px;
+  z-index: 1; pointer-events: none;
+}
+.treeline svg { width: 100%; height: 100%; display: block; }
+
+/* ---- Campfire glow ---- */
+.firelight {
+  position: fixed; bottom: -40px; left: 50%; transform: translateX(-50%);
+  width: 520px; height: 320px;
+  background: radial-gradient(circle, rgba(238,123,60,0.45), transparent 65%);
+  filter: blur(8px); z-index: 0;
+  animation: flicker 3.5s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+  45%     { opacity: 1;    transform: translateX(-50%) scale(1.06); }
+  70%     { opacity: 0.65; transform: translateX(-51%) scale(0.97); }
+}
+
+/* =========================================================
+   LOGIN PAGE
+   ========================================================= */
+.login-wrap {
+  position: relative; z-index: 2; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.login-card {
+  width: 100%; max-width: 430px;
+  background: linear-gradient(165deg, var(--parchment), var(--parchment-2));
+  color: var(--bark); border-radius: 16px;
+  padding: 44px 38px 38px;
+  box-shadow: 0 24px 60px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.5);
+  border: 1px solid rgba(59,47,35,0.18);
+  text-align: center;
+  animation: rise 0.7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* TFC monogram badge */
+.monogram {
+  width: 76px; height: 76px; margin: 0 auto 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--ember-soft), var(--ember));
+  color: #fff7ec; font-family: 'Alfa Slab One', serif;
+  font-size: 1.5rem; letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 22px rgba(238,123,60,0.45), inset 0 2px 6px rgba(255,255,255,0.3);
+  border: 3px solid rgba(255,247,236,0.5);
+}
+.login-card h1 {
+  font-family: 'Alfa Slab One', serif; font-size: 1.55rem; line-height: 1.15;
+  margin: 14px 0 4px; color: var(--bark); letter-spacing: 0.5px;
+}
+.login-card .loc {
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2.5px;
+  color: var(--ember); font-weight: 800; margin-bottom: 4px;
+}
+.login-card .sub { font-size: 0.95rem; color: #5c4a33; margin-bottom: 26px; font-style: italic; }
+
+.field { position: relative; margin-bottom: 16px; text-align: left; }
+.field label {
+  display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px;
+  font-weight: 800; color: #6b5840; margin-bottom: 7px;
+}
+.field input {
+  width: 100%; padding: 13px 15px; font-family: 'Bitter', serif; font-size: 1rem;
+  color: var(--bark); background: #fbf6ea; border: 1.5px solid rgba(59,47,35,0.25);
+  border-radius: 9px; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus { border-color: var(--ember); box-shadow: 0 0 0 3px rgba(238,123,60,0.18); }
+
+.btn {
+  width: 100%; margin-top: 8px; padding: 13px 18px;
+  font-family: 'Bitter', serif; font-size: 1rem; font-weight: 800; letter-spacing: 0.4px;
+  color: #fff7ec; background: linear-gradient(180deg, var(--ember-soft), var(--ember));
+  border: none; border-radius: 9px; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(238,123,60,0.35);
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 12px 26px rgba(238,123,60,0.45); }
+.btn:active { transform: translateY(0); }
+
+.error-msg { min-height: 20px; margin-top: 14px; font-size: 0.88rem; font-weight: 600; color: #b23b2e; opacity: 0; transition: opacity .2s; }
+.error-msg.show { opacity: 1; }
+.shake { animation: shake .4s; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); } 40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+}
+
+/* =========================================================
+   GALLERY PAGE
+   ========================================================= */
+.page { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 24px 220px; }
+
+.hero { text-align: center; padding: 60px 16px 18px; }
+.hero .crest {
+  width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--ember-soft), var(--ember));
+  color: #fff7ec; font-family: 'Alfa Slab One', serif; font-size: 1.2rem; letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 22px rgba(238,123,60,0.45); border: 3px solid rgba(255,247,236,0.45);
+}
+.hero .kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 4px; color: var(--glow); font-weight: 800; margin-bottom: 14px; }
+.hero h1 {
+  font-family: 'Alfa Slab One', serif; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.02;
+  color: var(--cream); text-shadow: 0 4px 24px rgba(238,123,60,0.35), 0 2px 4px rgba(0,0,0,0.4);
+}
+.hero h1 .accent { color: var(--ember-soft); }
+.hero p { margin-top: 16px; font-size: 1.05rem; color: var(--cream-dim); font-style: italic; }
+
+/* decorative divider */
+.divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px auto 6px; color: var(--moss); opacity: 0.8; }
+.divider::before, .divider::after { content: ""; height: 1px; width: 70px; background: linear-gradient(90deg, transparent, var(--moss)); }
+.divider::after { background: linear-gradient(90deg, var(--moss), transparent); }
+
+.logout {
+  position: absolute; top: 22px; right: 24px; z-index: 3;
+  background: rgba(244,236,216,0.1); border: 1px solid rgba(244,236,216,0.3);
+  color: var(--cream); font-family: 'Bitter', serif; font-size: 0.82rem; font-weight: 600;
+  padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: background .2s;
+}
+.logout:hover { background: rgba(244,236,216,0.2); }
+
+/* preview banner (auto-hides once a real video exists) */
+.preview-banner {
+  display: flex; align-items: center; gap: 12px; justify-content: center;
+  max-width: 680px; margin: 8px auto 6px; padding: 13px 20px;
+  background: rgba(255,197,110,0.12); border: 1px dashed rgba(255,197,110,0.5);
+  border-radius: 12px; color: var(--cream); font-size: 0.92rem;
+}
+.preview-banner strong { color: var(--glow); }
+
+/* ---- Grid ---- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 26px; margin-top: 26px; }
+
+.card {
+  background: linear-gradient(165deg, var(--parchment), var(--parchment-2));
+  border-radius: 14px; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(59,47,35,0.18); box-shadow: 0 12px 30px var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease; animation: rise .6s ease both;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px var(--shadow); }
+
+.thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #233; }
+.thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.play-badge {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(238,123,60,0.92); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4); transition: transform .18s ease;
+}
+.card:hover .play-badge { transform: translate(-50%,-50%) scale(1.12); }
+.play-badge::after {
+  content: ""; border-style: solid; border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff; margin-left: 4px;
+}
+
+/* "coming soon" tag for placeholder cards */
+.soon-tag {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(43,34,40,0.82); color: var(--glow);
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,197,110,0.4);
+  backdrop-filter: blur(2px);
+}
+
+.card-body { padding: 16px 18px 20px; color: var(--bark); }
+.card-body h3 { font-family: 'Bitter', serif; font-weight: 800; font-size: 1.12rem; margin-bottom: 6px; }
+.card-body p { font-size: 0.9rem; color: #5c4a33; line-height: 1.45; }
+.card-body .meta { margin-top: 10px; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; color: var(--ember); font-weight: 800; }
+
+/* ---- Lightbox ---- */
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(8,14,16,0.88); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 24px; }
+.modal.open { display: flex; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-inner { width: 100%; max-width: 900px; background: var(--bark); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6); border: 1px solid rgba(244,236,216,0.12); }
+.modal-video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* placeholder view inside modal */
+.modal-scene { position: absolute; inset: 0; display: none; }
+.modal-scene svg { width: 100%; height: 100%; object-fit: cover; }
+.modal-scene .scene-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: rgba(20,30,30,0.35); color: var(--cream); text-align: center; padding: 20px;
+}
+.modal-scene .scene-overlay .big { font-size: 30px; }
+.modal-scene .scene-overlay .t { font-family: 'Alfa Slab One', serif; font-size: 1.3rem; }
+.modal-scene .scene-overlay .d { font-size: 0.95rem; color: var(--cream-dim); max-width: 360px; }
+
+.modal-cap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; color: var(--cream); }
+.modal-cap h3 { font-family: 'Bitter', serif; font-weight: 800; font-size: 1.15rem; }
+.modal-cap p { color: var(--cream-dim); font-size: 0.88rem; margin-top: 3px; }
+.modal-close { flex-shrink: 0; background: rgba(244,236,216,0.12); border: none; color: var(--cream); width: 38px; height: 38px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; line-height: 1; transition: background .2s; }
+.modal-close:hover { background: rgba(238,123,60,0.8); }
+
+.footer { position: relative; z-index: 2; text-align: center; color: var(--cream-dim); font-size: 0.82rem; padding: 10px 20px 30px; }
+
+@media (max-width: 520px) {
+  .login-card { padding: 36px 26px 30px; }
+  .moon { width: 54px; height: 54px; top: 5vh; right: 7vw; }
+  .hero { padding-top: 48px; }
+}
+
+/* ---- Year-based additions ---- */
+.controls {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin: 20px 0 2px; color: var(--cream-dim); font-size: 0.82rem;
+  text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;
+}
+.sort-group {
+  display: inline-flex; background: rgba(244,236,216,0.08);
+  border: 1px solid rgba(244,236,216,0.18); border-radius: 999px; padding: 4px;
+}
+.sort-btn {
+  border: none; background: transparent; color: var(--cream-dim);
+  font-family: 'Bitter', serif; font-size: 0.8rem; font-weight: 700;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all .18s;
+  text-transform: none; letter-spacing: 0;
+}
+.sort-btn.active { background: linear-gradient(180deg, var(--ember-soft), var(--ember)); color: #fff7ec; box-shadow: 0 4px 12px rgba(238,123,60,0.4); }
+
+.year-badge {
+  position: absolute; top: 10px; left: 14px;
+  font-family: 'Alfa Slab One', serif; font-size: 1.7rem; color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.6);
+  letter-spacing: 1px;
+}

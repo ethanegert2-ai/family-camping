@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taylor Family Camping — Movies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="gallery">
+
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="firelight"></div>
+  <div class="treeline">
+    <svg viewBox="0 0 1200 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#0b1815" d="M0,160 L0,120
+        L40,90 L60,108 L52,108 L80,72 L108,108 L100,108 L140,84
+        L175,118 L165,118 L200,90 L230,118 L222,118 L260,86 L300,120
+        L340,90 L370,116 L362,116 L400,80 L440,118 L430,118 L470,92
+        L500,120 L540,88 L575,118 L567,118 L605,82 L645,120 L635,120 L675,90
+        L710,118 L702,118 L745,84 L785,120 L775,120 L815,92 L850,120
+        L890,86 L925,118 L917,118 L955,82 L995,120 L985,120 L1025,90
+        L1060,118 L1052,118 L1095,84 L1135,120 L1125,120 L1165,92 L1200,118
+        L1200,160 Z" />
+    </svg>
+  </div>
+
+  <button class="logout" id="logout">Sign out</button>
+
+  <div class="page">
+    <header class="hero">
+      <div class="crest">TFC</div>
+      <div class="kicker">&#9968; Christina Lake &#9968;</div>
+      <h1>Taylor Family <span class="accent">Camping</span></h1>
+      <p>One week at the lake, every summer since 2008. Pick a year and press play.</p>
+      <div class="divider">&#127795; &#11044; &#127794;</div>
+    </header>
+
+    <div class="preview-banner" id="preview-banner">
+      <span>&#10024;</span>
+      <span>A little <strong>preview</strong> for now — the real videos will drop in here once they're uploaded.</span>
+    </div>
+
+    <div class="controls">
+      <span>Sort by year</span>
+      <div class="sort-group">
+        <button class="sort-btn" data-order="oldest">Oldest first</button>
+        <button class="sort-btn" data-order="newest">Newest first</button>
+      </div>
+    </div>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <div class="footer">Taylor Family Camping &middot; Christina Lake &middot; made with woodsmoke &amp; love &#127795;</div>
+
+  <!-- Lightbox -->
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <div class="modal-video">
+        <iframe id="modal-frame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <div class="modal-scene" id="modal-scene"></div>
+      </div>
+      <div class="modal-cap">
+        <div>
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
